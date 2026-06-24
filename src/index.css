@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-imwa-cream text-imwa-charcoal font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-imwa-gold text-white font-body font-medium
+           px-7 py-3.5 rounded-none tracking-wide text-sm uppercase
+           hover:bg-imwa-gold-light transition-all duration-300;
+    letter-spacing: 0.12em;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-imwa-gold text-imwa-gold font-body font-medium
+           px-7 py-3.5 rounded-none tracking-wide text-sm uppercase
+           hover:bg-imwa-gold hover:text-white transition-all duration-300;
+    letter-spacing: 0.12em;
+  }
+  .btn-white {
+    @apply inline-flex items-center gap-2 bg-white text-imwa-earth font-body font-medium
+           px-7 py-3.5 rounded-none tracking-wide text-sm uppercase
+           hover:bg-imwa-cream transition-all duration-300;
+    letter-spacing: 0.12em;
+  }
+  .section-label {
+    @apply font-body text-imwa-gold text-xs uppercase tracking-[0.25em] font-medium;
+  }
+  .display-headline {
+    @apply font-display font-bold leading-tight;
+  }
+  .card-shadow {
+    box-shadow: 0 4px 40px rgba(26, 23, 20, 0.08);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FAF6EE; }
+::-webkit-scrollbar-thumb { background: #C8973A; border-radius: 0; }
+
+/* Grain overlay for hero sections */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
